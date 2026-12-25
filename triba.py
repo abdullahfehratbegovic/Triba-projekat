@@ -1,7 +1,119 @@
 from collections import deque
+from copy import deepcopy
+
+class Komponenta:
+    def __init__(self, tacke, potezi=None):
+        self.tacke = set(tacke)
+        self.potezi = set() if potezi is None else set(potezi)
+
+class Racunar:
+    LIMIT = 10**4
+
+    def __init__(self, igra):
+        self.igra = igra
+        self.brojac = 0
+        self.zavrsni_polozaji = set()
+        self.prekinuto = False
+
+    def najboljiPotez(self, skup):
+        self.brojac = 0
+        self.zavrsni_polozaji.clear()
+        self.prekinuto = False
+
+        potezi = []
+
+        tacke = sorted(skup.tacke)
+
+        for i in range(len(tacke)):
+            for j in range(i + 1, len(tacke)):
+                for k in range(j + 1, len(tacke)):
+                    a, b, c = tacke[i], tacke[j], tacke[k]
+
+                    if self.igra.jeValidan(a, b, c):
+                        potezi.append((a, b, c))
+
+        if not potezi:
+            return None
+
+        najbolji = potezi[-1]
+
+        for potez in potezi:
+            stanje = deepcopy(self.igra)
+
+            stanje.skupovi = [Komponenta(skup.tacke)]
+            stanje.odigraj(*potez)
+
+            preostale_tacke = {
+                t for t in skup.tacke if stanje.dostupne[t]
+            }
+
+            preostali_skup = Komponenta(preostale_tacke)
+
+            if not self.jeSigurnaPobjeda(preostali_skup, stanje):
+                if not self.prekinuto:
+                    return potez
+
+                break
+
+        return najbolji
+
+    def jeSigurnaPobjeda(self, skup, stanje=None):
+        if self.prekinuto:
+            return False
+
+        if stanje is None:
+            stanje = deepcopy(self.igra)
+            stanje.skupovi = [Komponenta(skup.tacke)]
+
+        potezi = []
+
+        tacke = sorted(skup.tacke)
+
+        for i in range(len(tacke)):
+            for j in range(i + 1, len(tacke)):
+                for k in range(j + 1, len(tacke)):
+                    a, b, c = tacke[i], tacke[j], tacke[k]
+
+                    if stanje.jeValidan(a, b, c):
+                        potezi.append((a, b, c))
+
+        if not potezi:
+            self.brojac += 1
+            """zavrsetak = frozenset(
+                (u, v)
+                for u in skup.tacke
+                for v in stanje.graf[u]
+                if u < v
+            )
+
+            if zavrsetak not in self.zavrsni_polozaji:
+                self.zavrsni_polozaji.add(zavrsetak)
+                self.brojac += 1"""
+            #dole je bio indentation
+            if self.brojac >= self.LIMIT:
+                self.prekinuto = True
+
+            return False
+
+        for potez in potezi:
+            nova_stanje = deepcopy(stanje)
+            nova_stanje.odigraj(*potez)
+
+            preostale_tacke = {
+                t for t in skup.tacke if nova_stanje.dostupne[t]
+            }
+
+            preostali_skup = Komponenta(preostale_tacke)
+
+            if not self.jeSigurnaPobjeda(preostali_skup, nova_stanje):
+                if self.prekinuto:
+                    return False
+
+                return True
+
+        return False
 
 class Triba:
-
     def __init__(self, m, n):
         self.m = m
         self.n = n
@@ -20,8 +132,8 @@ class Triba:
         self.dostupne = [True] * broj_tacaka
 
         # Lista nezavisnih skupova (klasa Skup).
-        self.skupovi = [set(range(broj_tacaka))]
-
+        self.skupovi = [Komponenta(range(broj_tacaka))]
+        
     def koordinate(self, tacka):
         return divmod(tacka, self.n)
 
@@ -126,7 +238,7 @@ class Triba:
         if not self.jeValidan(a, b, c):
             raise ValueError("Nevalidan potez!")
 
-        stari_skup = next(s for s in self.skupovi if a in s)
+        stari_skup = next(s for s in self.skupovi if a in s.tacke)
         
         stranice = [
             (a, b),
@@ -166,7 +278,7 @@ class Triba:
 
         self.azurirajSkupove(stari_skup)
 
-        #print("Komponente:", self.skupovi)
+        #print("Komponente:", [g.tacke for g in self.skupovi])
 
         self.igrac = 'B' if self.igrac == 'A' else 'A'
 
@@ -244,8 +356,10 @@ class Triba:
 
     def azurirajSkupove(self, stari_skup):
         self.skupovi.remove(stari_skup)
-        nove_komponente = self.komponente(stari_skup)
-        self.skupovi.extend(nove_komponente)
+        nove_komponente = self.komponente(stari_skup.tacke)
+
+        for tacke in nove_komponente:
+            self.skupovi.append(Komponenta(tacke))
 
     def jeKraj(self):
         return not any(self.dostupne)
@@ -281,31 +395,38 @@ def simulacija():
 
     m = int(input("Broj redova: "))
     n = int(input("Broj kolona: "))
+    covjek = input("A ili B: ")
 
     if m < 1 or n < 1:
         print("Dimenzije moraju biti pozitivne!")
         return
 
     igra = Triba(m, n)
+    racunar = Racunar(igra)
 
     while not igra.jeKraj():
 
         prikazi(igra)
 
+        a, b, c = 0, 0, 0
+        
         try:
-            unos = input(
-                "Unesi tri indeksa (ili q za izlaz): "
-            )
+            if igra.igrac == covjek:
+                unos = input(
+                    "Unesi tri indeksa (ili q za izlaz): "
+                )
 
-            if unos.lower() == "q":
-                break
+                if unos.lower() == "q":
+                    break
 
-            a, b, c = map(int, unos.split())
-
-            # Pretvaramo indekse iz 1-based u 0-based.
-            a -= 1
-            b -= 1
-            c -= 1
+                a, b, c = map(int, unos.split())
+                # Pretvaramo indekse iz 1-based u 0-based.
+                a -= 1
+                b -= 1
+                c -= 1
+            else:
+                a, b, c = racunar.najboljiPotez(igra.skupovi[0])
+                print("beep boop", a + 1, b + 1, c + 1)
 
             igra.odigraj(a, b, c)
 
@@ -314,7 +435,7 @@ def simulacija():
             continue
 
     if igra.jeKraj():
-        print(f"\nIgra je zavrsena! Pobjednik je {igra.igrac}.")
+        print(f"\nIgra je zavrsena! Pobjednik je {'A' if igra.igrac == 'B' else 'B'}.")
 
 
 if __name__ == "__main__":
