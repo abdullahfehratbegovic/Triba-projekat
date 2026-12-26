@@ -1,5 +1,6 @@
 from itertools import combinations
 from functools import cached_property
+from collections import defaultdict
 
 class Skup:
     """Nepromjenjivo stanje: skup trouglova koji se jos mogu odigrati."""
@@ -41,45 +42,80 @@ class Prekid(Exception):
     pass
 
 
+def bitovi(maska):
+    while maska:
+        b = maska & -maska
+        yield b.bit_length() - 1
+        maska ^= b
+
 class Racunar:
-    LIMIT = 10**4   # broj novih stanja po potezu
+    LIMIT = 3 * 10**2
 
     def __init__(self, igra):
         self.igra = igra
-        self.memo = {}      # ostaje kroz cijelu partiju
+        self.potezi = None
+        self.konflikt = []
+        self.memo = {}
         self.brojac = 0
 
-    def pobjeda(self, skup):
-        """True ako igrac koji je na potezu pobjedjuje."""
-        if skup.potezi in self.memo:
-            return self.memo[skup.potezi]
+    def izracunajKonflikte(self, potezi):
+        koristi = defaultdict(int)      # duz -> potezi koji je koriste
+        for i, p in enumerate(potezi):
+            for d in combinations(p, 2):
+                koristi[d] |= 1 << i
 
+        pogadja = dict(koristi)         # duz -> potezi koje unistava
+        for (d, md), (e, me) in combinations(koristi.items(), 2):
+            if self.igra.imajuZajednicku(*d, *e):
+                pogadja[d] |= me
+                pogadja[e] |= md
+
+        return [pogadja[a, b] | pogadja[a, c] | pogadja[b, c]
+                for a, b, c in potezi]
+
+    def pripremi(self):
+        tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
+        potezi = [p for p in combinations(tacke, 3) if self.igra.jeValidan(*p)]
+        konflikt = self.izracunajKonflikte(potezi)
+
+        # prvo probaj poteze koji unistavaju najvise drugih
+        red = sorted(range(len(potezi)),
+                     key=lambda i: -bin(konflikt[i]).count("1"))
+        self.potezi = [potezi[i] for i in red]
+        self.konflikt = self.izracunajKonflikte(self.potezi)
+
+    def pobjeda(self, maska):
+        if maska in self.memo:
+            return self.memo[maska]
         if self.brojac >= self.LIMIT:
             raise Prekid
         self.brojac += 1
 
         rezultat = any(
-            not self.pobjeda(skup.odigraj(self.igra, p))
-            for p in skup.potezi
+            not self.pobjeda(maska & ~self.konflikt[i])
+            for i in bitovi(maska)
         )
-
-        self.memo[skup.potezi] = rezultat
+        self.memo[maska] = rezultat
         return rezultat
 
     def najboljiPotez(self):
-        tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
-        skup = Skup.iz_igre(self.igra, tacke)
-        potezi = sorted(skup.potezi)
+        if self.potezi is None:
+            self.pripremi()
+
+        maska = 0
+        for i, p in enumerate(self.potezi):
+            if self.igra.jeValidan(*p):
+                maska |= 1 << i
+
         self.brojac = 0
-
-        for potez in potezi:
+        for i in bitovi(maska):
             try:
-                if not self.pobjeda(skup.odigraj(self.igra, potez)):
-                    return potez      # dokazano pobjednicki
+                if not self.pobjeda(maska & ~self.konflikt[i]):
+                    return self.potezi[i]
             except Prekid:
-                return potez          # bar nije dokazano gubitnicki
+                return self.potezi[i]
 
-        return potezi[0] if potezi else None   # svi gube
+        return self.potezi[next(bitovi(maska))] if maska else None
 
 class Triba:
     def __init__(self, m, n):
