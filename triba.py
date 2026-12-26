@@ -1,117 +1,85 @@
-from collections import deque
-from copy import deepcopy
+from itertools import combinations
+from functools import cached_property
 
-class Komponenta:
-    def __init__(self, tacke, potezi=None):
-        self.tacke = set(tacke)
-        self.potezi = set() if potezi is None else set(potezi)
+class Skup:
+    """Nepromjenjivo stanje: skup trouglova koji se jos mogu odigrati."""
+
+    def __init__(self, potezi):
+        self.potezi = frozenset(potezi)   # ujedno i kljuc za memoizaciju
+
+    @classmethod
+    def iz_igre(cls, igra, tacke):
+        return cls(
+            p for p in combinations(sorted(tacke), 3)
+            if igra.jeValidan(*p)
+        )
+
+    @property
+    def tacke(self):
+        return {t for p in self.potezi for t in p}
+
+    @cached_property
+    def duzi(self):
+        return {d for p in self.potezi for d in combinations(p, 2)}
+
+    def odigraj(self, igra, potez):
+        """Vraca novi Skup, a stari i igru ne mijenja."""
+        stranice = list(combinations(potez, 2))
+
+        # svaku duz provjeravamo samo jednom
+        unistene = {
+            d for d in self.duzi
+            if any(igra.imajuZajednicku(*d, *s) for s in stranice)
+        }
+
+        return Skup(
+            p for p in self.potezi
+            if unistene.isdisjoint(combinations(p, 2))
+        )
+
+class Prekid(Exception):
+    pass
+
 
 class Racunar:
-    LIMIT = 10**4
+    LIMIT = 10**4   # broj novih stanja po potezu
 
     def __init__(self, igra):
         self.igra = igra
+        self.memo = {}      # ostaje kroz cijelu partiju
         self.brojac = 0
-        self.zavrsni_polozaji = set()
-        self.prekinuto = False
 
-    def najboljiPotez(self, skup):
+    def pobjeda(self, skup):
+        """True ako igrac koji je na potezu pobjedjuje."""
+        if skup.potezi in self.memo:
+            return self.memo[skup.potezi]
+
+        if self.brojac >= self.LIMIT:
+            raise Prekid
+        self.brojac += 1
+
+        rezultat = any(
+            not self.pobjeda(skup.odigraj(self.igra, p))
+            for p in skup.potezi
+        )
+
+        self.memo[skup.potezi] = rezultat
+        return rezultat
+
+    def najboljiPotez(self):
+        tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
+        skup = Skup.iz_igre(self.igra, tacke)
+        potezi = sorted(skup.potezi)
         self.brojac = 0
-        self.zavrsni_polozaji.clear()
-        self.prekinuto = False
-
-        potezi = []
-
-        tacke = sorted(skup.tacke)
-
-        for i in range(len(tacke)):
-            for j in range(i + 1, len(tacke)):
-                for k in range(j + 1, len(tacke)):
-                    a, b, c = tacke[i], tacke[j], tacke[k]
-
-                    if self.igra.jeValidan(a, b, c):
-                        potezi.append((a, b, c))
-
-        if not potezi:
-            return None
-
-        najbolji = potezi[-1]
 
         for potez in potezi:
-            stanje = deepcopy(self.igra)
+            try:
+                if not self.pobjeda(skup.odigraj(self.igra, potez)):
+                    return potez      # dokazano pobjednicki
+            except Prekid:
+                return potez          # bar nije dokazano gubitnicki
 
-            stanje.skupovi = [Komponenta(skup.tacke)]
-            stanje.odigraj(*potez)
-
-            preostale_tacke = {
-                t for t in skup.tacke if stanje.dostupne[t]
-            }
-
-            preostali_skup = Komponenta(preostale_tacke)
-
-            if not self.jeSigurnaPobjeda(preostali_skup, stanje):
-                if not self.prekinuto:
-                    return potez
-
-                break
-
-        return najbolji
-
-    def jeSigurnaPobjeda(self, skup, stanje=None):
-        if self.prekinuto:
-            return False
-
-        if stanje is None:
-            stanje = deepcopy(self.igra)
-            stanje.skupovi = [Komponenta(skup.tacke)]
-
-        potezi = []
-
-        tacke = sorted(skup.tacke)
-
-        for i in range(len(tacke)):
-            for j in range(i + 1, len(tacke)):
-                for k in range(j + 1, len(tacke)):
-                    a, b, c = tacke[i], tacke[j], tacke[k]
-
-                    if stanje.jeValidan(a, b, c):
-                        potezi.append((a, b, c))
-
-        if not potezi:
-            self.brojac += 1
-            """zavrsetak = frozenset(
-                (u, v)
-                for u in skup.tacke
-                for v in stanje.graf[u]
-                if u < v
-            )
-
-            if zavrsetak not in self.zavrsni_polozaji:
-                self.zavrsni_polozaji.add(zavrsetak)
-                self.brojac += 1"""
-            #dole je bio indentation
-            if self.brojac >= self.LIMIT:
-                self.prekinuto = True
-
-            return False
-
-        for potez in potezi:
-            nova_stanje = deepcopy(stanje)
-            nova_stanje.odigraj(*potez)
-
-            preostale_tacke = {
-                t for t in skup.tacke if nova_stanje.dostupne[t]
-            }
-
-            preostali_skup = Komponenta(preostale_tacke)
-
-            if not self.jeSigurnaPobjeda(preostali_skup, nova_stanje):
-                if self.prekinuto:
-                    return False
-
-                return True
-
-        return False
+        return potezi[0] if potezi else None   # svi gube
 
 class Triba:
     def __init__(self, m, n):
@@ -131,9 +99,6 @@ class Triba:
         # True ako je tacka dostupna, False inace.
         self.dostupne = [True] * broj_tacaka
 
-        # Lista nezavisnih skupova (klasa Skup).
-        self.skupovi = [Komponenta(range(broj_tacaka))]
-        
     def koordinate(self, tacka):
         return divmod(tacka, self.n)
 
@@ -237,8 +202,6 @@ class Triba:
         """
         if not self.jeValidan(a, b, c):
             raise ValueError("Nevalidan potez!")
-
-        stari_skup = next(s for s in self.skupovi if a in s.tacke)
         
         stranice = [
             (a, b),
@@ -275,8 +238,6 @@ class Triba:
             self.dostupne[t] = False
 
         self.ocisti()
-
-        self.azurirajSkupove(stari_skup)
 
         #print("Komponente:", [g.tacke for g in self.skupovi])
 
@@ -331,35 +292,6 @@ class Triba:
 
                 self.graf[t].clear()
                 self.dostupne[t] = False
-
-    def komponente(self, tacke):
-        neobidjene = {t for t in tacke if self.dostupne[t]}
-        komponente = []
-
-        while neobidjene:
-            pocetna = neobidjene.pop()
-            komponenta = {pocetna}
-            red = deque([pocetna])
-
-            while red:
-                u = red.popleft()
-
-                for v in self.graf[u]:
-                    if v in neobidjene:
-                        neobidjene.remove(v)
-                        komponenta.add(v)
-                        red.append(v)
-
-            komponente.append(komponenta)
-
-        return komponente
-
-    def azurirajSkupove(self, stari_skup):
-        self.skupovi.remove(stari_skup)
-        nove_komponente = self.komponente(stari_skup.tacke)
-
-        for tacke in nove_komponente:
-            self.skupovi.append(Komponenta(tacke))
 
     def jeKraj(self):
         return not any(self.dostupne)
@@ -425,7 +357,7 @@ def simulacija():
                 b -= 1
                 c -= 1
             else:
-                a, b, c = racunar.najboljiPotez(igra.skupovi[0])
+                a, b, c = racunar.najboljiPotez()
                 print("beep boop", a + 1, b + 1, c + 1)
 
             igra.odigraj(a, b, c)
