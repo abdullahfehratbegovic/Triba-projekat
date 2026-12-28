@@ -4,8 +4,8 @@ from collections import defaultdict
 from random import randint, shuffle
 import time
 
-VRIJEME_POTEZA = 0.02
-BROJ_IGARA = 1000
+VRIJEME_POTEZA = 2.7
+BROJ_IGARA = 40
 
 class Skup:
     """Nepromjenjivo stanje: skup trouglova koji se jos mogu odigrati."""
@@ -173,7 +173,8 @@ class Racunar:
             try:
                 self.pripremi()
             except Prekid:
-                return self.potezi[randint(0, len(self.potezi)-1)] if self.potezi else self.randomPotez()
+                """return self.potezi[len(self.potezi)-1] if self.potezi else"""
+                return self.randomPotez()
 
         maska = 0
         for i, p in enumerate(self.potezi):
@@ -187,9 +188,9 @@ class Racunar:
                 if not self.pobjeda(maska & ~self.konflikt[i]):
                     return self.potezi[i]
             except Prekid:
-                return self.potezi[legalni[randint(k, len(legalni)-1)]]
+                return self.potezi[legalni[len(legalni)-1]]
 
-        return self.potezi[legalni[randint(0, len(legalni)-1)]] if maska else self.randomPotez()
+        return self.potezi[legalni[len(legalni)-1]] if maska else self.randomPotez()
 
 class Triba:
     def __init__(self, m, n):
@@ -311,7 +312,7 @@ class Triba:
         - mijenja igraca.
         """
         if not self.jeValidan(a, b, c):
-            raise ValueError(f"Nevalidan potez! {a, b, c}")
+            raise ValueError(f"Nevalidan potez!")
         
         stranice = [
             (a, b),
