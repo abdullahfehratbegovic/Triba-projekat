@@ -1,6 +1,11 @@
-from itertools import combinations
+from itertools import combinations, islice
 from functools import cached_property
 from collections import defaultdict
+from random import randint, shuffle
+import time
+
+VRIJEME_POTEZA = 0.02
+BROJ_IGARA = 1000
 
 class Skup:
     """Nepromjenjivo stanje: skup trouglova koji se jos mogu odigrati."""
@@ -49,40 +54,84 @@ def bitovi(maska):
         maska ^= b
 
 class Racunar:
-    LIMIT = 3 * 10**2
+    LIMIT = 3 * 10**6
+    LIMIT_PAROVA = 3 * 10**12
+    LIMIT_POTEZA = 2 * 10**4
 
-    def __init__(self, igra):
+    def __init__(self, igra, vrijeme=VRIJEME_POTEZA):
         self.igra = igra
         self.potezi = None
         self.konflikt = []
         self.memo = {}
         self.brojac = 0
+        self.brojac_parova = 0
+        self.rok = 0
+        self.vrijeme = vrijeme
 
-    def izracunajKonflikte(self, potezi):
-        koristi = defaultdict(int)      # duz -> potezi koji je koriste
+    def provjeriVrijeme(self):
+        if time.monotonic() >= self.rok:
+            raise Prekid
+
+    def validniPotezi(self):
+        graf = self.igra.graf
+
+        for a in graf:
+            veci = {b for b in graf[a] if b > a}
+
+            for b in veci:
+                self.provjeriVrijeme()
+
+                for c in veci & graf[b]:
+                    if c > b and not self.igra.kolinearne(a, b, c):
+                        yield a, b, c
+
+    def nadjiPresjeke(self, potezi):
+        self.brojac_parova = 0
+        duzi = {d for p in potezi for d in combinations(p, 2)}
+        presjeci = []
+        for d, e in combinations(duzi, 2):
+            self.provjeriVrijeme()
+            self.brojac_parova += 1
+            if self.brojac_parova > self.LIMIT_PAROVA:
+                raise Prekid
+            if self.igra.imajuZajednicku(*d, *e):
+                presjeci.append((d, e))
+        return presjeci
+
+    # Napomena: prije smo gledali svaki par koristenja duzi u potezima (ima ih oko 1e15)
+    # te smo gledali imaju li zajednicku d i e, te ako da onda pogadjaju 1 drugom poteze
+
+    def izracunajKonflikte(self, potezi, presjeci):
+        koristi = defaultdict(int)
         for i, p in enumerate(potezi):
+            self.provjeriVrijeme()
             for d in combinations(p, 2):
                 koristi[d] |= 1 << i
 
-        pogadja = dict(koristi)         # duz -> potezi koje unistava
-        for (d, md), (e, me) in combinations(koristi.items(), 2):
-            if self.igra.imajuZajednicku(*d, *e):
-                pogadja[d] |= me
-                pogadja[e] |= md
+        pogadja = dict(koristi)
+        for d, e in presjeci:
+            pogadja[d] |= koristi[e]
+            pogadja[e] |= koristi[d]
 
         return [pogadja[a, b] | pogadja[a, c] | pogadja[b, c]
                 for a, b, c in potezi]
 
     def pripremi(self):
-        tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
-        potezi = [p for p in combinations(tacke, 3) if self.igra.jeValidan(*p)]
-        konflikt = self.izracunajKonflikte(potezi)
+        svi = list(self.validniPotezi())
+        potezi = list(islice(svi, self.LIMIT_POTEZA + 1))
 
-        # prvo probaj poteze koji unistavaju najvise drugih
+        self.potezi = list(svi)
+        self.konflikt = []
+        if len(potezi) > self.LIMIT_POTEZA:
+            raise Prekid
+
+        presjeci = self.nadjiPresjeke(potezi)
+        konflikt = self.izracunajKonflikte(potezi, presjeci)
+
         red = sorted(range(len(potezi)),
                      key=lambda i: -bin(konflikt[i]).count("1"))
         self.potezi = [potezi[i] for i in red]
-        self.konflikt = self.izracunajKonflikte(self.potezi)
+        self.konflikt = self.izracunajKonflikte(self.potezi, presjeci)
 
     def pobjeda(self, maska):
         if maska in self.memo:
@@ -91,6 +140,8 @@ class Racunar:
             raise Prekid
         self.brojac += 1
 
+        self.provjeriVrijeme()
+
         rezultat = any(
             not self.pobjeda(maska & ~self.konflikt[i])
             for i in bitovi(maska)
@@ -98,24 +149,47 @@ class Racunar:
         self.memo[maska] = rezultat
         return rezultat
 
+    def randomPotez(self):
+        graf = self.igra.graf
+        tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
+        shuffle(tacke)
+
+        for a in tacke:
+            susjedi = list(graf[a])
+            shuffle(susjedi)
+
+            for b in susjedi:
+                trece = [c for c in graf[a] & graf[b]
+                         if not self.igra.kolinearne(a, b, c)]
+                if trece:
+                    return a, b, trece[randint(0, len(trece) - 1)]
+
+        return None
+
     def najboljiPotez(self):
-        if self.potezi is None:
-            self.pripremi()
+        self.rok = time.monotonic() + self.vrijeme
+        
+        if not self.konflikt:
+            try:
+                self.pripremi()
+            except Prekid:
+                return self.potezi[randint(0, len(self.potezi)-1)] if self.potezi else self.randomPotez()
 
         maska = 0
         for i, p in enumerate(self.potezi):
             if self.igra.jeValidan(*p):
                 maska |= 1 << i
 
+        legalni = list(bitovi(maska))
         self.brojac = 0
-        for i in bitovi(maska):
+        for k, i in enumerate(legalni):
             try:
                 if not self.pobjeda(maska & ~self.konflikt[i]):
                     return self.potezi[i]
             except Prekid:
-                return self.potezi[i]
+                return self.potezi[legalni[randint(k, len(legalni)-1)]]
 
-        return self.potezi[next(bitovi(maska))] if maska else None
+        return self.potezi[legalni[randint(0, len(legalni)-1)]] if maska else self.randomPotez()
 
 class Triba:
     def __init__(self, m, n):
@@ -237,7 +311,7 @@ class Triba:
         - mijenja igraca.
         """
         if not self.jeValidan(a, b, c):
-            raise ValueError("Nevalidan potez!")
+            raise ValueError(f"Nevalidan potez! {a, b, c}")
         
         stranice = [
             (a, b),
@@ -338,7 +412,6 @@ class Triba:
 # ==================================================
 
 def prikazi(igra):
-
     print("\nTrenutno stanje:")
 
     for red in range(igra.m):
@@ -356,6 +429,69 @@ def prikazi(igra):
 
     print(f"\nNa redu je igrac {igra.igrac}")
 
+def izbor(poruka, opcije):
+    while True:
+        unos = input(poruka).strip()
+        if unos in opcije:
+            return unos
+        print("Neispravan izbor!")
+
+def odigrajPartiju(m, n, ai):
+    """Jedna partija AI vs random. ai je 'A' (igra prvi) ili 'B'."""
+    igra = Triba(m, n)
+    racunar = Racunar(igra)
+    random_igrac = Racunar(igra)
+    potezi = []
+
+    while not igra.jeKraj():
+        igrac = igra.igrac
+
+        if igrac == ai:
+            tip, potez = "AI", racunar.najboljiPotez()
+        else:
+            tip, potez = "random", random_igrac.randomPotez()
+
+        if potez is None:
+            break
+
+        igra.odigraj(*potez)
+        a, b, c = (t + 1 for t in potez)
+        potezi.append(f"{len(potezi) + 1:3}. {igrac} ({tip}): {a} {b} {c}")
+
+    porazAI = igra.igrac == ai      # gubi onaj ko je na potezu, a nema ga
+    return potezi, porazAI
+
+
+def zapisi(putanja, m, n, partije, porazi):
+    with open(putanja, "w", encoding="utf-8") as f:
+        f.write(f"Tabla: {m}x{n}\n")
+        f.write(f"Odigrano partija: {len(partije)}\n")
+        f.write(f"Porazi AI igraca: {len(porazi)}\n")
+        f.write(f"Izgubljene partije: {', '.join(map(str, porazi)) or '-'}\n\n")
+        f.write("\n\n".join(partije) + "\n")
+
+
+def simulirajVise(m, n):
+    putanja = f"simulacije_{m}x{n}.txt"
+    partije, porazi = [], []
+
+    for broj in range(1, BROJ_IGARA + 1):
+        ai = "A" if broj <= BROJ_IGARA // 2 else "B"
+        potezi, porazAI = odigrajPartiju(m, n, ai)
+
+        if porazAI:
+            porazi.append(broj)
+
+        rezultat = "PORAZ" if porazAI else "POBJEDA"
+        zaglavlje = f"--- Partija {broj} | AI je igrac {ai} | AI: {rezultat} ---"
+        partije.append("\n".join([zaglavlje] + potezi))
+
+        print(f"Partija {broj}/{BROJ_IGARA}: {rezultat}", flush=True)
+
+        if broj % 10 == 0 or broj == BROJ_IGARA:
+            zapisi(putanja, m, n, partije, porazi)
+
+    print(f"Gotovo. Porazi: {len(porazi)}. Zapis: {putanja}")
 
 def simulacija():
 
@@ -363,48 +499,66 @@ def simulacija():
 
     m = int(input("Broj redova: "))
     n = int(input("Broj kolona: "))
-    covjek = input("A ili B: ")
 
     if m < 1 or n < 1:
         print("Dimenzije moraju biti pozitivne!")
         return
 
+    modovi = {
+        "1": ("covjek", "random"),
+        "2": ("racunar", "random"),
+        "3": ("covjek", "racunar"),
+    }
+
+    print("\n1) covjek vs random\n2) racunar vs random\n3) covjek vs racunar"
+          "\n4) simulacija: racunar vs random")
+    mod = izbor("Mod: ", ("1", "2", "3", "4"))
+
+    if mod == "4":
+        simulirajVise(m, n)
+        return
+
+    prvi, drugi = modovi[mod]
+
+    print(f"\n1) {prvi} igra prvi\n2) {drugi} igra prvi")
+    if izbor("Izbor: ", ("1", "2")) == "2":
+        prvi, drugi = drugi, prvi
+
+    igraci = {"A": prvi, "B": drugi}
+
     igra = Triba(m, n)
     racunar = Racunar(igra)
+    random_igrac = Racunar(igra)
 
     while not igra.jeKraj():
 
         prikazi(igra)
+        tip = igraci[igra.igrac]
 
-        a, b, c = 0, 0, 0
-        
-        try:
-            if igra.igrac == covjek:
-                unos = input(
-                    "Unesi tri indeksa (ili q za izlaz): "
-                )
+        if tip == "covjek":
+            unos = input("Unesi tri indeksa (ili q za izlaz): ")
 
-                if unos.lower() == "q":
-                    break
+            if unos.lower() == "q":
+                break
 
-                a, b, c = map(int, unos.split())
+            try:
                 # Pretvaramo indekse iz 1-based u 0-based.
-                a -= 1
-                b -= 1
-                c -= 1
-            else:
+                a, b, c = (int(x) - 1 for x in unos.split())
+                igra.odigraj(a, b, c)
+            except (ValueError, IndexError):
+                print("Neispravan unos ili nevalidan potez!")
+
+        else:
+            if tip == "racunar":
                 a, b, c = racunar.najboljiPotez()
-                print("beep boop", a + 1, b + 1, c + 1)
+            else:
+                a, b, c = random_igrac.randomPotez()
 
+            print("beep boop", a + 1, b + 1, c + 1)
             igra.odigraj(a, b, c)
-
-        except (ValueError, IndexError):
-            print("Neispravan unos ili nevalidan potez!")
-            continue
 
     if igra.jeKraj():
         print(f"\nIgra je zavrsena! Pobjednik je {'A' if igra.igrac == 'B' else 'B'}.")
-
 
 if __name__ == "__main__":
     simulacija()
