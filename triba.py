@@ -1,47 +1,11 @@
 from itertools import combinations, islice
-from functools import cached_property
 from collections import defaultdict
-from random import randint, shuffle
+from random import randint, shuffle, Random
 import time
+from math import cos, sin, pi, dist
 
-VRIJEME_POTEZA = 2.7
-BROJ_IGARA = 40
-
-class Skup:
-    """Nepromjenjivo stanje: skup trouglova koji se jos mogu odigrati."""
-
-    def __init__(self, potezi):
-        self.potezi = frozenset(potezi)   # ujedno i kljuc za memoizaciju
-
-    @classmethod
-    def iz_igre(cls, igra, tacke):
-        return cls(
-            p for p in combinations(sorted(tacke), 3)
-            if igra.jeValidan(*p)
-        )
-
-    @property
-    def tacke(self):
-        return {t for p in self.potezi for t in p}
-
-    @cached_property
-    def duzi(self):
-        return {d for p in self.potezi for d in combinations(p, 2)}
-
-    def odigraj(self, igra, potez):
-        """Vraca novi Skup, a stari i igru ne mijenja."""
-        stranice = list(combinations(potez, 2))
-
-        # svaku duz provjeravamo samo jednom
-        unistene = {
-            d for d in self.duzi
-            if any(igra.imajuZajednicku(*d, *s) for s in stranice)
-        }
-
-        return Skup(
-            p for p in self.potezi
-            if unistene.isdisjoint(combinations(p, 2))
-        )
+VRIJEME_POTEZA = 4.5
+BROJ_IGARA = 100
 
 class Prekid(Exception):
     pass
@@ -54,7 +18,7 @@ def bitovi(maska):
         maska ^= b
 
 class Racunar:
-    LIMIT = 3 * 10**6
+    LIMIT = 3 * 10**10
     LIMIT_PAROVA = 3 * 10**12
     LIMIT_POTEZA = 2 * 10**4
 
@@ -67,10 +31,20 @@ class Racunar:
         self.brojac_parova = 0
         self.rok = 0
         self.vrijeme = vrijeme
+        self.razlog = ""
 
     def provjeriVrijeme(self):
         if time.monotonic() >= self.rok:
             raise Prekid
+
+    def opseg(self, potez):
+        a, b, c = map(self.igra.koordinate, potez)
+        return dist(a, b) + dist(b, c) + dist(c, a)
+
+    def smirenPotez(self, k=100):
+        kandidati = (self.randomPotez() for _ in range(k))
+        return min((p for p in kandidati if p),
+                   key=self.opseg, default=None)
 
     def validniPotezi(self):
         graf = self.igra.graf
@@ -174,7 +148,8 @@ class Racunar:
                 self.pripremi()
             except Prekid:
                 """return self.potezi[len(self.potezi)-1] if self.potezi else"""
-                return self.randomPotez()
+                self.razlog = "Prekinuta priprema: smiren potez"
+                return self.smirenPotez()
 
         maska = 0
         for i, p in enumerate(self.potezi):
@@ -186,59 +161,81 @@ class Racunar:
         for k, i in enumerate(legalni):
             try:
                 if not self.pobjeda(maska & ~self.konflikt[i]):
+                    self.razlog = "Imam strat"
                     return self.potezi[i]
             except Prekid:
+                self.razlog = f"Prekinuta pretraga nakon {k}/{len(legalni)} provjerenih: swindling"
                 return self.potezi[legalni[len(legalni)-1]]
-
+        self.razlog = "Protivnik ima strat: swindling"
         return self.potezi[legalni[len(legalni)-1]] if maska else self.randomPotez()
 
+def pravougaonik(m, n, izbacene=()):
+    return [(r, c) for r in range(m) for c in range(n) if (r, c) not in izbacene]
+
+def piramida(n):
+    return [(r, c) for r in range(n) for c in range(r + 1)]
+
+def kruznice(k, po_kruznici):
+    return [(r * cos(2*pi*i / po_kruznici), r * sin(2*pi*i / po_kruznici))
+            for r in range(1, k + 1) for i in range(po_kruznici)]
+
+def rasuto(broj, stranica, razmak=1.0, seed=None):
+    rng, tacke = Random(seed), []
+    for _ in range(100 * broj):
+        p = (rng.uniform(0, stranica), rng.uniform(0, stranica))
+        if all(dist(p, q) >= razmak for q in tacke):
+            tacke.append(p)
+            if len(tacke) == broj:
+                return tacke
+    raise ValueError("Ne mogu smjestiti toliko tacaka!")
+
 class Triba:
-    def __init__(self, m, n):
-        self.m = m
-        self.n = n
-
+    def __init__(self, tacke, oblik="pravougaonik"):
+        self.tacke = list(tacke)
+        self.oblik = oblik
         self.igrac = 'A'
-
-        broj_tacaka = m * n
-
-        # Graf je reprezentovan rjecnikom skupova susjeda.
-        self.graf = {
-            i: set(range(broj_tacaka)) - {i}
-            for i in range(broj_tacaka)
-        }
-
-        # True ako je tacka dostupna, False inace.
-        self.dostupne = [True] * broj_tacaka
+        N = len(self.tacke)
+        self.graf = {i: set(range(N)) - {i} for i in range(N)}
+        self.dostupne = [True] * N
+        self.ocisti()
 
     def koordinate(self, tacka):
-        return divmod(tacka, self.n)
+        return self.tacke[tacka]
 
 
     def indeks(self, red, kolona):
         return red * self.n + kolona
 
 
-    @staticmethod
-    def orijentacija(a, b, c):
+    def orijentacija(self, a, b, c):
         vrijednost = (
             (b[1] - a[1]) * (c[0] - a[0])
             - (b[0] - a[0]) * (c[1] - a[1])
         )
 
-        if vrijednost == 0:
-            return 0
+        if self.oblik == "pravougaonik":
+            if vrijednost == 0:
+                return 0
+            return 1 if vrijednost > 0 else -1
+        else:
+            if abs(vrijednost) < 1e-9:
+                return 0
+            return 1 if vrijednost > 0 else -1
 
-        return 1 if vrijednost > 0 else -1
 
-
-    @staticmethod
-    def na_segmentu(a, b, p):
-        return (
-            min(a[0], b[0]) <= p[0] <= max(a[0], b[0])
-            and
-            min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
-        )
-
+    def na_segmentu(self, a, b, p):
+        if self.oblik == "pravougaonik":
+            return (
+                min(a[0], b[0]) <= p[0] <= max(a[0], b[0])
+                and
+                min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
+            )
+        else:
+            return (
+                min(a[0], b[0]) - 1e-9 <= p[0] <= max(a[0], b[0]) + 1e-9
+                and
+                min(a[1], b[1]) - 1e-9 <= p[1] <= max(a[1], b[1]) + 1e-9
+            )
 
     def kolinearne(self, a, b, c):
         return self.orijentacija(
@@ -413,19 +410,21 @@ class Triba:
 # ==================================================
 
 def prikazi(igra):
+    indeksi = {p: i for i, p in enumerate(igra.tacke)}
+    redovi = 1 + max(r for r, k in igra.tacke)
+    kolone = 1 + max(k for r, k in igra.tacke)
+
     print("\nTrenutno stanje:")
-
-    for red in range(igra.m):
+    for r in range(redovi):
         linija = []
-
-        for kolona in range(igra.n):
-            t = igra.indeks(red, kolona)
-
-            if igra.dostupne[t]:
+        for k in range(kolone):
+            t = indeksi.get((r, k))
+            if t is None:                 # izbacena na pocetku
+                linija.append("   ")
+            elif igra.dostupne[t]:
                 linija.append(f"{t + 1:3}")
             else:
                 linija.append("  X")
-
         print(" ".join(linija))
 
     print(f"\nNa redu je igrac {igra.igrac}")
@@ -439,7 +438,7 @@ def izbor(poruka, opcije):
 
 def odigrajPartiju(m, n, ai):
     """Jedna partija AI vs random. ai je 'A' (igra prvi) ili 'B'."""
-    igra = Triba(m, n)
+    igra = Triba(pravougaonik(m, n))
     racunar = Racunar(igra)
     random_igrac = Racunar(igra)
     potezi = []
@@ -457,7 +456,10 @@ def odigrajPartiju(m, n, ai):
 
         igra.odigraj(*potez)
         a, b, c = (t + 1 for t in potez)
-        potezi.append(f"{len(potezi) + 1:3}. {igrac} ({tip}): {a} {b} {c}")
+        red = f"{len(potezi) + 1:3}. {igrac} ({tip}): {a} {b} {c}"
+        if tip == "AI":
+            red += f"  [{racunar.razlog}]"
+        potezi.append(red)
 
     porazAI = igra.igrac == ai      # gubi onaj ko je na potezu, a nema ga
     return potezi, porazAI
@@ -506,13 +508,13 @@ def simulacija():
         return
 
     modovi = {
-        "1": ("covjek", "random"),
-        "2": ("racunar", "random"),
-        "3": ("covjek", "racunar"),
+        "1": ("covjek", "covjek"),
+        "2": ("covjek", "racunar"),
+        "3": ("racunar", "racunar"),
     }
 
-    print("\n1) covjek vs random\n2) racunar vs random\n3) covjek vs racunar"
-          "\n4) simulacija: racunar vs random")
+    print("\n1) covjek vs covjek\n2) covjek vs ai\n3) ai vs ai"
+          "\n4) simulacija: ai vs random")
     mod = izbor("Mod: ", ("1", "2", "3", "4"))
 
     if mod == "4":
@@ -520,23 +522,20 @@ def simulacija():
         return
 
     prvi, drugi = modovi[mod]
-
-    print(f"\n1) {prvi} igra prvi\n2) {drugi} igra prvi")
-    if izbor("Izbor: ", ("1", "2")) == "2":
-        prvi, drugi = drugi, prvi
+    if mod == "2":
+        print("\n1) covjek igra prvi\n2) ai igra prvi")
+        if izbor("Izbor: ", ("1", "2")) == "2":
+            prvi, drugi = drugi, prvi
 
     igraci = {"A": prvi, "B": drugi}
-
-    igra = Triba(m, n)
-    racunar = Racunar(igra)
-    random_igrac = Racunar(igra)
+    igra = Triba(pravougaonik(m, n))
+    racunar = Racunar(igra, 1.0)
 
     while not igra.jeKraj():
 
         prikazi(igra)
-        tip = igraci[igra.igrac]
 
-        if tip == "covjek":
+        if igraci[igra.igrac] == "covjek":
             unos = input("Unesi tri indeksa (ili q za izlaz): ")
 
             if unos.lower() == "q":
@@ -550,12 +549,9 @@ def simulacija():
                 print("Neispravan unos ili nevalidan potez!")
 
         else:
-            if tip == "racunar":
-                a, b, c = racunar.najboljiPotez()
-            else:
-                a, b, c = random_igrac.randomPotez()
-
+            a, b, c = racunar.najboljiPotez()
             print("beep boop", a + 1, b + 1, c + 1)
+            print("Razlog:", racunar.razlog)
             igra.odigraj(a, b, c)
 
     if igra.jeKraj():

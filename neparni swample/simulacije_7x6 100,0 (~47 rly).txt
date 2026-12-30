@@ -1,0 +1,141 @@
+Tabla: 7x6
+Odigrano partija: 15
+Porazi AI igraca: 0
+Izgubljene partije: -
+
+--- Partija 1 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 10 1 4
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 36 42 40
+  5. A (AI): 5 17 24  [Imam strat]
+  6. B (random): 14 8 13
+  7. A (AI): 15 20 22  [Imam strat]
+
+--- Partija 2 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 34 39 35
+  3. A (AI): 1 5 18  [Imam strat]
+  4. B (random): 7 8 19
+  5. A (AI): 15 20 22  [Imam strat]
+  6. B (random): 40 42 36
+  7. A (AI): 31 33 38  [Imam strat]
+
+--- Partija 3 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 4 12 5
+  3. A (AI): 15 20 22  [Imam strat]
+  4. B (random): 2 19 1
+  5. A (AI): 31 34 38  [Imam strat]
+  6. B (random): 41 35 40
+  7. A (AI): 3 11 24  [Imam strat]
+
+--- Partija 4 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 32 33 37
+  3. A (AI): 2 5 24  [Imam strat]
+  4. B (random): 39 35 34
+  5. A (AI): 13 14 19  [Imam strat]
+  6. B (random): 41 42 36
+  7. A (AI): 15 20 22  [Imam strat]
+  8. B (random): 7 1 8
+  9. A (AI): 10 11 17  [Imam strat]
+
+--- Partija 5 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 15 22 21
+  3. A (AI): 10 11 24  [Imam strat]
+  4. B (random): 32 40 42
+  5. A (AI): 6 7 8  [Imam strat]
+  6. B (random): 39 38 31
+  7. A (AI): 13 14 19  [Imam strat]
+
+--- Partija 6 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 10 1 11
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 39 42 36
+  5. A (AI): 6 17 24  [Imam strat]
+  6. B (random): 21 22 15
+  7. A (AI): 8 14 19  [Imam strat]
+
+--- Partija 7 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 13 14 3
+  3. A (AI): 33 34 38  [Imam strat]
+  4. B (random): 32 37 31
+  5. A (AI): 15 20 22  [Imam strat]
+  6. B (random): 10 6 18
+  7. A (AI): 35 39 40  [Imam strat]
+  8. B (random): 36 42 41
+  9. A (AI): 1 2 7  [Imam strat]
+
+--- Partija 8 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 3 11 6
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 1 13 8
+  5. A (AI): 35 36 39  [Imam strat]
+  6. B (random): 2 18 24
+  7. A (AI): 15 20 22  [Imam strat]
+
+--- Partija 9 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 42 37 35
+  3. A (AI): 1 5 18  [Imam strat]
+  4. B (random): 7 8 19
+  5. A (AI): 15 20 22  [Imam strat]
+
+--- Partija 10 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 19 14 7
+  3. A (AI): 15 20 22  [Imam strat]
+  4. B (random): 41 33 36
+  5. A (AI): 2 18 24  [Imam strat]
+  6. B (random): 31 39 32
+  7. A (AI): 3 11 12  [Imam strat]
+
+--- Partija 11 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 4 12 17
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 8 14 13
+  5. A (AI): 35 36 39  [Imam strat]
+  6. B (random): 1 10 2
+  7. A (AI): 15 20 22  [Imam strat]
+
+--- Partija 12 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 8 2 19
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 4 17 3
+  5. A (AI): 15 20 22  [Imam strat]
+  6. B (random): 36 42 35
+  7. A (AI): 5 11 24  [Imam strat]
+
+--- Partija 13 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 32 37 40
+  3. A (AI): 2 5 24  [Imam strat]
+  4. B (random): 10 17 11
+  5. A (AI): 15 20 22  [Imam strat]
+  6. B (random): 8 19 14
+  7. A (AI): 33 36 41  [Imam strat]
+
+--- Partija 14 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 18 10 12
+  3. A (AI): 31 34 38  [Imam strat]
+  4. B (random): 35 41 42
+  5. A (AI): 3 14 19  [Imam strat]
+  6. B (random): 13 1 8
+  7. A (AI): 15 20 22  [Imam strat]
+
+--- Partija 15 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 9 25 30  [Imam strat]
+  2. B (random): 12 11 17
+  3. A (AI): 15 20 22  [Imam strat]
+  4. B (random): 19 8 1
+  5. A (AI): 31 35 40  [Imam strat]
+  6. B (random): 42 41 36
+  7. A (AI): 2 6 10  [Imam strat]
