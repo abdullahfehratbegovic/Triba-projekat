@@ -1,0 +1,580 @@
+Tabla: 4x10
+Odigrano partija: 100
+Porazi AI igraca: 0
+Izgubljene partije: -
+
+--- Partija 1 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 11 4
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 2 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 9 19
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 6 18 8
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 3 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 19 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 4 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 10 9
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 1 2
+  5. A (AI): 6 18 19  [Imam strat]
+
+--- Partija 5 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 3 4
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 6 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 4 1
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 7 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 19 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 1 2
+  5. A (AI): 8 9 20  [Imam strat]
+
+--- Partija 8 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 9 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 9 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 7 10 20
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 1 2 11
+  5. A (AI): 6 18 19  [Imam strat]
+
+--- Partija 10 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 6 19
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 1 2 11
+  5. A (AI): 7 8 20  [Imam strat]
+
+--- Partija 11 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 1 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 12 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 2 4 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 13 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 12 3
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 10 20 8
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 14 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 2 4 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 15 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 9 18
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 2 11 1
+  5. A (AI): 10 19 20  [Imam strat]
+
+--- Partija 16 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 8 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 2 1
+  5. A (AI): 9 10 20  [Imam strat]
+
+--- Partija 17 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 11 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 18 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 11 1
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 19 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 4 3
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 20 9 10
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 20 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 10 6 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 21 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 7 19 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 1 2
+  5. A (AI): 8 9 20  [Imam strat]
+
+--- Partija 22 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 19 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 10 20 9
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 23 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 4 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 24 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 18 19
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 25 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 2 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 26 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 2 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 27 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 2 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 28 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 2 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 29 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 1 2
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 7 9 20
+  5. A (AI): 3 4 12  [Imam strat]
+
+--- Partija 30 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 10 6 20
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 31 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 7 9
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 32 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 2 4 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 33 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 10 18 7
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 34 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 6 20
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 35 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 11 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 36 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 19 9
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 37 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 7 18
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 2 1
+  5. A (AI): 8 19 20  [Imam strat]
+
+--- Partija 38 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 19 6
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 39 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 19 8
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 9 10 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 40 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 12 2
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 41 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 7 19
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 8 9 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 42 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 3 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 43 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 8 18 9
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 19 20 10
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 44 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 8 10
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 18 6 7
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 45 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 3 1 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 46 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 2 12 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 47 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 6 18
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 2 11 1
+  5. A (AI): 10 19 20  [Imam strat]
+
+--- Partija 48 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 8 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 19 6 18
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 49 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 10 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 50 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 4 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 51 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 2 11
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 4 3 12
+  5. A (AI): 7 8 20  [Imam strat]
+
+--- Partija 52 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 8 18 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 1 2 11
+  5. A (AI): 9 19 20  [Imam strat]
+
+--- Partija 53 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 11 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 54 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 3 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 55 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 2 4 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 56 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 9 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 10 19 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 57 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 2 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 58 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 6 8
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 59 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 18 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 1 11 2
+  5. A (AI): 10 19 20  [Imam strat]
+
+--- Partija 60 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 1 2
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 12 4 3
+  5. A (AI): 7 8 20  [Imam strat]
+
+--- Partija 61 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 7 8 18
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 20 19 9
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 62 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 11 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 63 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 18 6
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 64 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 1 2
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 65 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 8 6 20
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 66 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 9 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 1 2
+  5. A (AI): 10 19 20  [Imam strat]
+
+--- Partija 67 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 7 6 18
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 10 9 19
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 68 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 3 11 1
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 69 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 8 20
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 7 19 18
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 70 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 1 2
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 71 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 20 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 72 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 8 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 20 9 10
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 73 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 8 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 11 1 2
+  5. A (AI): 6 18 19  [Imam strat]
+
+--- Partija 74 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 10 7 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 75 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 18 19 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 9 10 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 76 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 4 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 77 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 18 6
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 7 8 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 78 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 10 19
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 18 9 8
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 79 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 10 9 20
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 2 1 11
+  5. A (AI): 6 18 19  [Imam strat]
+
+--- Partija 80 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 4 3
+  3. A (AI): 6 18 19  [Imam strat]
+  4. B (random): 10 7 20
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 81 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 4 2
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 82 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 8 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 83 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 11 2
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 84 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 19 9 10
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 18 7 6
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 85 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 12 1 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 86 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 3 2 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 87 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 19 9
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 88 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 4 11 1
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 89 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 12 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 90 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 4 12
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 91 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 3 2 11
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 92 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 3 1
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 93 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 1 11 4
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 94 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 20 6 10
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 95 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 10 18
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 96 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 6 7 19
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 20 10 8
+  5. A (AI): 1 2 11  [Imam strat]
+
+--- Partija 97 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 20 7
+  3. A (AI): 3 4 12  [Imam strat]
+  4. B (random): 1 2 11
+  5. A (AI): 6 18 19  [Imam strat]
+
+--- Partija 98 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 2 3
+  3. A (AI): 6 18 20  [Imam strat]
+
+--- Partija 99 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 9 19 6
+  3. A (AI): 4 11 12  [Imam strat]
+
+--- Partija 100 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 5 21 30  [Imam strat]
+  2. B (random): 11 2 3
+  3. A (AI): 6 18 20  [Imam strat]

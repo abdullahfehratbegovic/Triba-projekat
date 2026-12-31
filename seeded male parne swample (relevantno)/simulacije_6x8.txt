@@ -1,0 +1,13 @@
+Tabla: 6x8
+Odigrano partija: 1
+Porazi AI igraca: 0
+Izgubljene partije: -
+
+--- Partija 1 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 40 47 48  [Prekinuta pretraga nakon 17/16516 provjerenih: swindling]
+  2. B (random): 46 6 23
+  3. A (AI): 5 9 45  [Imam strat]
+  4. B (random): 15 8 32
+  5. A (AI): 17 34 44  [Imam strat]
+  6. B (random): 19 20 28
+  7. A (AI): 25 33 42  [Imam strat]

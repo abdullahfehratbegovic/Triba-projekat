@@ -1,0 +1,178 @@
+Tabla: 3x20
+Odigrano partija: 20
+Porazi AI igraca: 0
+Izgubljene partije: -
+
+--- Partija 1 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 25 23 4  [Prekinuta priprema: smiren potez]
+  2. B (random): 10 19 43
+  3. A (AI): 20 46 56  [Imam strat]
+  4. B (random): 7 9 26
+  5. A (AI): 32 44 45  [Imam strat]
+  6. B (random): 21 2 1
+  7. A (AI): 39 57 58  [Imam strat]
+  8. B (random): 60 40 59
+  9. A (AI): 3 41 42  [Imam strat]
+
+--- Partija 2 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 54 34 12  [Prekinuta priprema: smiren potez]
+  2. B (random): 16 60 13
+  3. A (AI): 1 21 32  [Imam strat]
+  4. B (random): 17 19 40
+  5. A (AI): 35 36 55  [Imam strat]
+
+--- Partija 3 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 40 39 20  [Prekinuta priprema: smiren potez]
+  2. B (random): 22 41 7
+  3. A (AI): 8 38 44  [Imam strat]
+  4. B (random): 2 3 21
+  5. A (AI): 25 42 43  [Imam strat]
+
+--- Partija 4 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 51 50 32  [Prekinuta priprema: smiren potez]
+  2. B (random): 58 36 12
+  3. A (AI): 10 21 47  [Imam strat]
+  4. B (random): 37 18 39
+  5. A (AI): 11 33 34  [Imam strat]
+  6. B (random): 49 29 48
+  7. A (AI): 20 40 59  [Imam strat]
+
+--- Partija 5 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 56 57 36  [Prekinuta priprema: smiren potez]
+  2. B (random): 10 4 39
+  3. A (AI): 2 21 35  [Imam strat]
+  4. B (random): 19 14 40
+  5. A (AI): 3 37 38  [Imam strat]
+
+--- Partija 6 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 51 32 33  [Prekinuta priprema: smiren potez]
+  2. B (random): 29 20 15
+  3. A (AI): 40 59 60  [Prekinuta pretraga nakon 191/4179 provjerenih: swindling]
+  4. B (random): 35 58 54
+  5. A (AI): 7 21 49  [Imam strat]
+  6. B (random): 30 31 50
+  7. A (AI): 34 52 53  [Imam strat]
+
+--- Partija 7 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 29 30 50  [Prekinuta priprema: smiren potez]
+  2. B (random): 3 28 4
+  3. A (AI): 27 48 49  [Prekinuta pretraga nakon 286/6487 provjerenih: swindling]
+  4. B (random): 22 43 46
+  5. A (AI): 7 20 56  [Imam strat]
+  6. B (random): 51 55 31
+  7. A (AI): 23 25 47  [Imam strat]
+  8. B (random): 41 21 42
+  9. A (AI): 39 57 58  [Imam strat]
+ 10. B (random): 26 1 2
+ 11. A (AI): 40 59 60  [Imam strat]
+
+--- Partija 8 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 11 52 32  [Prekinuta priprema: smiren potez]
+  2. B (random): 58 60 36
+  3. A (AI): 20 39 40  [Prekinuta pretraga nakon 270/4992 provjerenih: swindling]
+  4. B (random): 15 12 35
+  5. A (AI): 1 21 31  [Imam strat]
+  6. B (random): 16 19 38
+  7. A (AI): 33 34 57  [Imam strat]
+
+--- Partija 9 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 26 7 6  [Prekinuta priprema: smiren potez]
+  2. B (random): 37 12 8
+  3. A (AI): 23 41 60  [Imam strat]
+  4. B (random): 2 4 22
+  5. A (AI): 15 39 40  [Imam strat]
+  6. B (random): 5 25 24
+  7. A (AI): 13 14 38  [Imam strat]
+
+--- Partija 10 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 21 2 22  [Prekinuta priprema: smiren potez]
+  2. B (random): 7 44 15
+  3. A (AI): 16 47 60  [Imam strat]
+  4. B (random): 45 46 31
+  5. A (AI): 3 5 24  [Imam strat]
+  6. B (random): 40 17 18
+  7. A (AI): 23 41 43  [Imam strat]
+
+--- Partija 11 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 38 39 60  [Prekinuta priprema: smiren potez]
+  2. B (random): 22 14 9
+  3. A (AI): 15 37 41  [Imam strat]
+  4. B (random): 17 20 40
+  5. A (AI): 1 2 21  [Imam strat]
+
+--- Partija 12 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 14 15 35  [Prekinuta priprema: smiren potez]
+  2. B (random): 43 6 29
+  3. A (AI): 8 30 60  [Imam strat]
+  4. B (random): 23 4 22
+  5. A (AI): 16 36 38  [Imam strat]
+  6. B (random): 40 18 19
+  7. A (AI): 1 41 42  [Imam strat]
+
+--- Partija 13 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 26 25 46  [Prekinuta priprema: smiren potez]
+  2. B (random): 29 2 10
+  3. A (AI): 15 40 48  [Imam strat]
+  4. B (random): 13 12 31
+  5. A (AI): 1 41 44  [Imam strat]
+  6. B (random): 47 27 28
+  7. A (AI): 23 24 45  [Imam strat]
+
+--- Partija 14 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 55 15 34  [Prekinuta priprema: smiren potez]
+  2. B (random): 3 30 46
+  3. A (AI): 24 44 45  [Prekinuta pretraga nakon 404/1108 provjerenih: swindling]
+  4. B (random): 39 16 36
+  5. A (AI): 21 41 42  [Protivnik ima strat: swindling]
+  6. B (random): 59 20 40
+  7. A (AI): 8 12 53  [Imam strat]
+  8. B (random): 43 2 1
+  9. A (AI): 13 33 54  [Imam strat]
+
+--- Partija 15 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 37 17 16  [Prekinuta priprema: smiren potez]
+  2. B (random): 58 48 14
+  3. A (AI): 1 30 45  [Imam strat]
+  4. B (random): 18 19 59
+  5. A (AI): 21 22 44  [Imam strat]
+
+--- Partija 16 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 12 29 31  [Prekinuta priprema: smiren potez]
+  2. B (random): 20 60 15
+  3. A (AI): 21 26 59  [Imam strat]
+  4. B (random): 37 14 35
+  5. A (AI): 1 9 27  [Imam strat]
+  6. B (random): 13 33 34
+  7. A (AI): 10 11 28  [Imam strat]
+
+--- Partija 17 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 24 23 43  [Prekinuta priprema: smiren potez]
+  2. B (random): 58 3 16
+  3. A (AI): 26 30 46  [Imam strat]
+  4. B (random): 1 25 2
+  5. A (AI): 17 39 40  [Imam strat]
+  6. B (random): 38 59 60
+  7. A (AI): 21 22 41  [Imam strat]
+
+--- Partija 18 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 26 47 46  [Prekinuta priprema: smiren potez]
+  2. B (random): 30 38 49
+  3. A (AI): 1 20 23  [Imam strat]
+  4. B (random): 24 41 42
+  5. A (AI): 39 40 50  [Imam strat]
+  6. B (random): 43 44 25
+  7. A (AI): 27 29 48  [Imam strat]
+
+--- Partija 19 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 27 49 48  [Prekinuta priprema: smiren potez]
+  2. B (random): 56 40 4
+  3. A (AI): 3 21 44  [Imam strat]
+  4. B (random): 50 52 29
+  5. A (AI): 24 26 45  [Imam strat]
+
+--- Partija 20 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 38 17 16  [Prekinuta priprema: smiren potez]
+  2. B (random): 24 21 46
+  3. A (AI): 13 25 60  [Imam strat]
+  4. B (random): 37 15 14
+  5. A (AI): 18 39 40  [Imam strat]

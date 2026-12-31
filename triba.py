@@ -4,8 +4,10 @@ from random import randint, shuffle, Random
 import time
 from math import cos, sin, pi, dist
 
-VRIJEME_POTEZA = 4.5
-BROJ_IGARA = 100
+VRIJEME_POTEZA = 0.3
+BROJ_IGARA = 1000
+seeded_rng = Random(42)
+rng = Random(67)
 
 class Prekid(Exception):
     pass
@@ -41,8 +43,8 @@ class Racunar:
         a, b, c = map(self.igra.koordinate, potez)
         return dist(a, b) + dist(b, c) + dist(c, a)
 
-    def smirenPotez(self, k=100):
-        kandidati = (self.randomPotez() for _ in range(k))
+    def smirenPotez(self, k=100, seed=seeded_rng):
+        kandidati = (self.randomPotez(seed) for _ in range(k))
         return min((p for p in kandidati if p),
                    key=self.opseg, default=None)
 
@@ -123,20 +125,20 @@ class Racunar:
         self.memo[maska] = rezultat
         return rezultat
 
-    def randomPotez(self):
+    def randomPotez(self, seed=rng):
         graf = self.igra.graf
         tacke = [t for t, ok in enumerate(self.igra.dostupne) if ok]
-        shuffle(tacke)
+        seed.shuffle(tacke)
 
         for a in tacke:
             susjedi = list(graf[a])
-            shuffle(susjedi)
+            seed.shuffle(susjedi)
 
             for b in susjedi:
                 trece = [c for c in graf[a] & graf[b]
                          if not self.igra.kolinearne(a, b, c)]
                 if trece:
-                    return a, b, trece[randint(0, len(trece) - 1)]
+                    return a, b, trece[seed.randint(0, len(trece) - 1)]
 
         return None
 

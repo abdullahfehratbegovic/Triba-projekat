@@ -1,0 +1,64 @@
+Tabla: 3x17
+Odigrano partija: 20
+Porazi AI igraca: 0
+Izgubljene partije: -
+
+--- Partija 1 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 2 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 3 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 4 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 5 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 6 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 7 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 8 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 9 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 10 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 11 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 12 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 13 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 14 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 15 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 16 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 17 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 18 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 19 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
+
+--- Partija 20 | AI je igrac A | AI: POBJEDA ---
+  1. A (AI): 1 18 34  [Imam strat]
